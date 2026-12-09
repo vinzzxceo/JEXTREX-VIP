@@ -4,25 +4,26 @@ import android.content.Intent;
 import android.net.VpnService;
 import android.os.ParcelFileDescriptor;
 
-/**
- * Catatan: Service ini membuat tunnel VPN dan mengarahkan DNS ke
- * Cloudflare Family DNS (1.1.1.3) yang otomatis memblokir domain
- * dewasa/malware. Untuk filter DNS custom lanjutan perlu packet
- * forwarding (tun2socks), di luar scope MVP.
- */
 public class DnsVpnService extends VpnService {
     private ParcelFileDescriptor pfd;
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         Builder b = new Builder();
-        b.setSession("JEXTREX-VIP DNS Filter");
-        b.addAddress("10.111.222.1", 24);
+        b.setSession("JEXTREX DNS Filter");
+        b.addAddress("10.111.222.1", 32);
+        // Menggunakan DNS Cloudflare Family (Otomatis blokir konten dewasa & malware)
         b.addDnsServer("1.1.1.3");
         b.addDnsServer("1.0.0.3");
-        b.addRoute("10.111.222.0", 24);
+        // Rute hanya untuk DNS (mencegah internet mati total jika tidak pakai proxy)
+        b.addRoute("10.111.222.0", 24); 
         b.setBlocking(true);
-        pfd = b.establish();
+        
+        try {
+            pfd = b.establish();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return START_STICKY;
     }
 
