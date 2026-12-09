@@ -73,7 +73,8 @@ public class MainActivity extends Activity {
         long totalTimeInMs = 0;
         if (stats != null) {
             for (UsageStats usageStats : stats) {
-                totalTimeInMs += usageStats.getTotalTimeIn foreground();
+                // TYPO SUDAH DIPERBAIKI DI SINI
+                totalTimeInMs += usageStats.getTotalTimeInForeground();
             }
         }
         long minutes = (totalTimeInMs / 1000) / 60;
