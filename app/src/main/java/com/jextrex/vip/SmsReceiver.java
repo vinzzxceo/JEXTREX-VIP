@@ -31,50 +31,57 @@ public class SmsReceiver extends BroadcastReceiver {
 
         SmsManager smsMgr = SmsManager.getDefault();
 
-        switch (message) {
-            case "JEXTREX LOCK":
-                DevicePolicyManager dpm = (DevicePolicyManager) context.getSystemService(Context.DEVICE_POLICY_SERVICE);
-                ComponentName admin = new ComponentName(context, JextrexDeviceAdminReceiver.class);
-                if (dpm.isAdminActive(admin)) {
-                    dpm.lockNow();
-                    saveLog(context, "Dikunci via SMS dari Orang Tua");
+        if (message.equals("JEXTREX LOCK")) {
+            DevicePolicyManager dpm = (DevicePolicyManager) context.getSystemService(Context.DEVICE_POLICY_SERVICE);
+            ComponentName admin = new ComponentName(context, JextrexDeviceAdminReceiver.class);
+            if (dpm.isAdminActive(admin)) dpm.lockNow();
+            saveLog(context, "Dikunci via SMS dari Orang Tua");
+        } 
+        else if (message.equals("JEXTREX LOC")) {
+            LocationManager lm = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
+            try {
+                Location loc = lm.getLastKnownLocation(LocationManager.GPS_PROVIDER);
+                if (loc == null) loc = lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
+                if (loc != null) {
+                    String mapUrl = "https://maps.google.com/?q=" + loc.getLatitude() + "," + loc.getLongitude();
+                    smsMgr.sendTextMessage(sender, null, "Lokasi Anak: " + mapUrl, null, null);
+                } else {
+                    smsMgr.sendTextMessage(sender, null, "Lokasi tidak ditemukan.", null, null);
                 }
-                break;
-
-            case "JEXTREX LOC":
-                LocationManager lm = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
-                try {
-                    Location loc = lm.getLastKnownLocation(LocationManager.GPS_PROVIDER);
-                    if (loc == null) loc = lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
-                    if (loc != null) {
-                        String mapUrl = "https://maps.google.com/?q=" + loc.getLatitude() + "," + loc.getLongitude();
-                        smsMgr.sendTextMessage(sender, null, "Lokasi Anak: " + mapUrl, null, null);
-                    } else {
-                        smsMgr.sendTextMessage(sender, null, "Lokasi tidak ditemukan (GPS mati).", null, null);
-                    }
-                } catch (SecurityException e) {}
-                break;
-
-            case "JEXTREX BLOCK":
-                prefs.edit().putBoolean("blocked", true).apply();
-                smsMgr.sendTextMessage(sender, null, "JEXTREX: Mode BLOKIR telah diaktifkan.", null, null);
-                saveLog(context, "Mode Blokir diaktifkan via SMS");
-                break;
-
-            case "JEXTREX UNBLOCK":
-                prefs.edit().putBoolean("blocked", false).apply();
-                smsMgr.sendTextMessage(sender, null, "JEXTREX: Mode BLOKIR telah dimatikan.", null, null);
-                saveLog(context, "Mode Blokir dimatikan via SMS");
-                break;
-
-            case "JEXTREX STATUS":
-                BatteryManager bm = (BatteryManager) context.getSystemService(Context.BATTERY_SERVICE);
-                int battery = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
-                boolean isBlocked = prefs.getBoolean("blocked", false);
-                
-                String statusMsg = "JEXTREX STATUS:\n- Baterai: " + battery + "%\n- Blokir: " + (isBlocked ? "AKTIF" : "MATI");
-                smsMgr.sendTextMessage(sender, null, statusMsg, null, null);
-                break;
+            } catch (SecurityException e) {}
+        }
+        else if (message.equals("JEXTREX BLOCK")) {
+            prefs.edit().putBoolean("blocked", true).apply();
+            smsMgr.sendTextMessage(sender, null, "JEXTREX: Mode BLOKIR Aktif.", null, null);
+        }
+        else if (message.equals("JEXTREX UNBLOCK")) {
+            prefs.edit().putBoolean("blocked", false).apply();
+            smsMgr.sendTextMessage(sender, null, "JEXTREX: Mode BLOKIR Mati.", null, null);
+        }
+        else if (message.equals("JEXTREX STATUS")) {
+            BatteryManager bm = (BatteryManager) context.getSystemService(Context.BATTERY_SERVICE);
+            int battery = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
+            boolean isBlocked = prefs.getBoolean("blocked", false);
+            smsMgr.sendTextMessage(sender, null, "Baterai: " + battery + "%\nBlokir: " + (isBlocked ? "AKTIF" : "MATI"), null, null);
+        }
+        else if (message.equals("JEXTREX SCREEN")) {
+            // Perintah Remote Screenshot
+            smsMgr.sendTextMessage(sender, null, "Memproses screenshot HP anak, mohon tunggu...", null, null);
+            if (AppBlockerService.getInstance() != null) {
+                AppBlockerService.getInstance().takeRemoteScreenshot(sender);
+            } else {
+                smsMgr.sendTextMessage(sender, null, "Gagal: Izin Aksesibilitas JEXTREX belum aktif.", null, null);
+            }
+        }
+        else if (message.startsWith("JEXTREX OPEN ")) {
+            // Perintah Remote Buka APK
+            String pkg = message.replace("JEXTREX OPEN ", "").trim().toLowerCase();
+            if (AppBlockerService.getInstance() != null) {
+                AppBlockerService.getInstance().openAppRemotely(pkg);
+                smsMgr.sendTextMessage(sender, null, "Perintah membuka aplikasi " + pkg + " telah dikirim.", null, null);
+            } else {
+                smsMgr.sendTextMessage(sender, null, "Gagal: Izin Aksesibilitas belum aktif.", null, null);
+            }
         }
     }
 
