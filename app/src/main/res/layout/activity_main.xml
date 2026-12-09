@@ -77,6 +77,9 @@
             android:layout_height="wrap_content" android:text="DNS FILTER (VPN)"
             android:textColor="@color/white" android:backgroundTint="@color/dark_gray" android:layout_marginBottom="20dp"/>
             
+        <Button android:id="@+id/btn_live_screen" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="MULAI LIVE SCREEN SHARING"
+            android:textColor="@color/black" android:backgroundTint="@color/purple" android:layout_marginBottom="10dp"/>
         <Button android:id="@+id/btn_logout" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:text="KELUAR (LOGOUT)"
             android:textColor="@color/white" android:backgroundTint="#FF333333"/>

@@ -37,6 +37,7 @@ public class MainActivity extends Activity {
         Button savePhone = findViewById(R.id.btn_save_phone);
         Button btnSmsPerm = findViewById(R.id.btn_permissions_sms);
         Button btnViewLogs = findViewById(R.id.btn_view_logs);
+        Button btnLiveScreen = findViewById(R.id.btn_live_screen);
         
         EditText etLimit = findViewById(R.id.et_limit);
         EditText etPhone = findViewById(R.id.et_parent_phone);
@@ -58,6 +59,10 @@ public class MainActivity extends Activity {
 
         pilihApp.setOnClickListener(v -> startActivity(new Intent(this, AppListActivity.class)));
         btnViewLogs.setOnClickListener(v -> startActivity(new Intent(this, LogActivity.class)));
+        btnLiveScreen.setOnClickListener(v -> {
+            android.media.projection.MediaProjectionManager mpm = (android.media.projection.MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
+            startActivityForResult(mpm.createScreenCaptureIntent(), 100);
+        });
 
         saveLimit.setOnClickListener(v -> {
             String limitStr = etLimit.getText().toString();
@@ -137,6 +142,21 @@ public class MainActivity extends Activity {
                     + "\nTotal Screen Time: " + totalMinutes + " Menit" + topApps.toString());
         } else {
             tv.setText("Status Blokir: " + (blocked ? "AKTIF ✅" : "NONAKTIF ⛔") + "\n\n(Butuh Izin Usage Stats)");
+        }
+    }
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 100 && resultCode == RESULT_OK) {
+            Intent serviceIntent = new Intent(this, ScreenStreamService.class);
+            serviceIntent.putExtra("resultCode", resultCode);
+            serviceIntent.putExtra("data", data);
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                startForegroundService(serviceIntent);
+            } else {
+                startService(serviceIntent);
+            }
+            Toast.makeText(this, "LIVE STREAM AKTIF! Buka browser di HP lain: http://IP_HP_ANAK:8080", Toast.LENGTH_LONG).show();
         }
     }
 }
