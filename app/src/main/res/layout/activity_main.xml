@@ -36,6 +36,12 @@
             android:text="TOGGLE BLOKIR APLIKASI"
             android:layout_marginTop="24dp"/>
 
+        <Button android:id="@+id/btn_admin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AKTIFKAN ANTI-UNINSTALL"
+            android:layout_marginTop="8dp"/>
+
         <Button android:id="@+id/btn_accessibility"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -45,7 +51,7 @@
         <Button android:id="@+id/btn_usage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="IZIN USAGE STATS"
+            android:text="IZIN USAGE STATS (SCREEN TIME)"
             android:layout_marginTop="8dp"/>
 
         <Button android:id="@+id/btn_vpn"
