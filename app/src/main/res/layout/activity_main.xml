@@ -1,73 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="@color/black">
-
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="JEXTREX VIP DASHBOARD"
-            android:textColor="@color/cyan"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:gravity="center"
-            android:shadowColor="@color/cyan" android:shadowRadius="15"
-            android:layout_marginBottom="20dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="JEXTREX VIP DASHBOARD" android:textColor="@color/cyan"
+            android:textSize="22sp" android:textStyle="bold" android:gravity="center"
+            android:shadowColor="@color/cyan" android:shadowRadius="15" android:layout_marginBottom="20dp"/>
 
-        <!-- Card Status Screen Time -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@color/dark_gray"
-            android:padding="15dp"
-            android:layout_marginBottom="20dp">
-            <TextView
-                android:id="@+id/tv_status"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Memuat..."
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                android:gravity="center"/>
+        <TextView android:id="@+id/tv_status" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Memuat..."
+            android:textColor="@color/white" android:textSize="16sp" android:gravity="center"
+            android:background="@color/dark_gray" android:padding="15dp" android:layout_marginBottom="20dp"/>
+
+        <Button android:id="@+id/btn_block" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="TOGGLE BLOKIR APLIKASI"
+            android:textColor="@color/black" android:backgroundTint="@color/purple" android:layout_marginBottom="10dp"/>
+
+        <!-- TOMBOL BARU: PILIH APLIKASI -->
+        <Button android:id="@+id/btn_pilih_app" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="PILIH APLIKASI YANG DIBLOKIR"
+            android:textColor="@color/black" android:backgroundTint="@color/cyan" android:layout_marginBottom="10dp"/>
+
+        <!-- FITUR BARU: BATAS WAKTU HARIAN -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="20dp">
+            <EditText android:id="@+id/et_limit" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:hint="Batas Main (Menit)" android:textColorHint="@color/gray"
+                android:textColor="@color/white" android:inputType="number" android:backgroundTint="@color/cyan"/>
+            <Button android:id="@+id/btn_save_limit" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="SET"
+                android:textColor="@color/black" android:backgroundTint="@color/cyan" android:layout_marginLeft="10dp"/>
         </LinearLayout>
 
-        <Button android:id="@+id/btn_block"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="TOGGLE BLOKIR APLIKASI" android:textColor="@color/black"
-            android:backgroundTint="@color/purple" android:layout_marginBottom="10dp"/>
+        <Button android:id="@+id/btn_admin" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="ANTI-UNINSTALL (ADMIN)"
+            android:textColor="@color/black" android:backgroundTint="@color/cyan" android:layout_marginBottom="10dp"/>
 
-        <Button android:id="@+id/btn_admin"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="ANTI-UNINSTALL (ADMIN)" android:textColor="@color/black"
-            android:backgroundTint="@color/cyan" android:layout_marginBottom="10dp"/>
+        <Button android:id="@+id/btn_accessibility" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="IZIN AKSESIBILITAS"
+            android:textColor="@color/white" android:backgroundTint="@color/dark_gray" android:layout_marginBottom="10dp"/>
 
-        <Button android:id="@+id/btn_accessibility"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="IZIN AKSESIBILITAS" android:textColor="@color/white"
-            android:backgroundTint="@color/dark_gray" android:layout_marginBottom="10dp"/>
+        <Button android:id="@+id/btn_usage" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="IZIN USAGE STATS"
+            android:textColor="@color/white" android:backgroundTint="@color/dark_gray" android:layout_marginBottom="10dp"/>
 
-        <Button android:id="@+id/btn_usage"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="IZIN USAGE STATS" android:textColor="@color/white"
-            android:backgroundTint="@color/dark_gray" android:layout_marginBottom="10dp"/>
-
-        <Button android:id="@+id/btn_vpn"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="DNS FILTER (VPN)" android:textColor="@color/white"
-            android:backgroundTint="@color/dark_gray" android:layout_marginBottom="20dp"/>
+        <Button android:id="@+id/btn_vpn" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="DNS FILTER (VPN)"
+            android:textColor="@color/white" android:backgroundTint="@color/dark_gray" android:layout_marginBottom="20dp"/>
             
-        <Button android:id="@+id/btn_logout"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="KELUAR (LOGOUT)" android:textColor="@color/white"
-            android:backgroundTint="#FF333333"/>
-
+        <Button android:id="@+id/btn_logout" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="KELUAR (LOGOUT)"
+            android:textColor="@color/white" android:backgroundTint="#FF333333"/>
     </LinearLayout>
 </ScrollView>

@@ -11,7 +11,9 @@ import android.net.VpnService;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.util.Calendar;
 import java.util.List;
@@ -28,7 +30,13 @@ public class MainActivity extends Activity {
         Button vpn = findViewById(R.id.btn_vpn);
         Button admin = findViewById(R.id.btn_admin);
         Button logout = findViewById(R.id.btn_logout);
+        Button pilihApp = findViewById(R.id.btn_pilih_app);
+        Button saveLimit = findViewById(R.id.btn_save_limit);
+        EditText etLimit = findViewById(R.id.et_limit);
         TextView status = findViewById(R.id.tv_status);
+
+        int currentLimit = getSharedPreferences("jextrex", MODE_PRIVATE).getInt("daily_limit", 0);
+        if (currentLimit > 0) etLimit.setText(String.valueOf(currentLimit));
 
         updateStatus(status);
 
@@ -38,6 +46,22 @@ public class MainActivity extends Activity {
             updateStatus(status);
         });
 
+        // Buka halaman pilih aplikasi
+        pilihApp.setOnClickListener(v -> startActivity(new Intent(this, AppListActivity.class)));
+
+        // Simpan batas waktu harian
+        saveLimit.setOnClickListener(v -> {
+            String limitStr = etLimit.getText().toString();
+            if (!limitStr.isEmpty()) {
+                int limit = Integer.parseInt(limitStr);
+                getSharedPreferences("jextrex", MODE_PRIVATE).edit().putInt("daily_limit", limit).apply();
+                Toast.makeText(this, "Batas waktu diset: " + limit + " menit/hari", Toast.LENGTH_SHORT).show();
+            } else {
+                getSharedPreferences("jextrex", MODE_PRIVATE).edit().putInt("daily_limit", 0).apply();
+                Toast.makeText(this, "Batas waktu dihapus", Toast.LENGTH_SHORT).show();
+            }
+        });
+
         access.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
         usage.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)));
 
@@ -45,7 +69,6 @@ public class MainActivity extends Activity {
             ComponentName adminComponent = new ComponentName(this, JextrexDeviceAdminReceiver.class);
             Intent intent = new Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
             intent.putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, adminComponent);
-            intent.putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "Aktifkan agar aplikasi tidak bisa dihapus sembarangan.");
             startActivity(intent);
         });
 
@@ -73,7 +96,6 @@ public class MainActivity extends Activity {
         long totalTimeInMs = 0;
         if (stats != null) {
             for (UsageStats usageStats : stats) {
-                // TYPO SUDAH DIPERBAIKI DI SINI
                 totalTimeInMs += usageStats.getTotalTimeInForeground();
             }
         }
