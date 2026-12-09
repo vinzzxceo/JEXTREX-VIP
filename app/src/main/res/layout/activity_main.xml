@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="JEXTREX-VIP"
+            android:textColor="@color/cyan"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:gravity="center"/>
+
+        <TextView
+            android:id="@+id/tv_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Memuat..."
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:layout_marginTop="16dp"
+            android:padding="12dp"/>
+
+        <Button android:id="@+id/btn_block"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="TOGGLE BLOKIR APLIKASI"
+            android:layout_marginTop="24dp"/>
+
+        <Button android:id="@+id/btn_accessibility"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="IZIN AKSESIBILITAS"
+            android:layout_marginTop="8dp"/>
+
+        <Button android:id="@+id/btn_usage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="IZIN USAGE STATS"
+            android:layout_marginTop="8dp"/>
+
+        <Button android:id="@+id/btn_vpn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AKTIFKAN DNS FILTER (VPN)"
+            android:layout_marginTop="8dp"/>
+
+    </LinearLayout>
+</ScrollView>
