@@ -21,8 +21,17 @@
             android:textColor="@color/black" android:backgroundTint="@color/purple" android:layout_marginBottom="10dp"/>
 
         <Button android:id="@+id/btn_pilih_app" android:layout_width="match_parent"
+        <Button android:id="@+id/btn_view_logs" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="LIHAT LOG AKTIVITAS"
+            android:textColor="@color/black" android:backgroundTint="@color/purple" android:layout_marginBottom="10dp"/>
             android:layout_height="wrap_content" android:text="PILIH APLIKASI YANG DIBLOKIR"
+        <Button android:id="@+id/btn_view_logs" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="LIHAT LOG AKTIVITAS"
+            android:textColor="@color/black" android:backgroundTint="@color/purple" android:layout_marginBottom="10dp"/>
             android:textColor="@color/black" android:backgroundTint="@color/cyan" android:layout_marginBottom="10dp"/>
+        <Button android:id="@+id/btn_view_logs" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="LIHAT LOG AKTIVITAS"
+            android:textColor="@color/black" android:backgroundTint="@color/purple" android:layout_marginBottom="10dp"/>
 
         <!-- Batas Waktu -->
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"

@@ -36,6 +36,7 @@ public class MainActivity extends Activity {
         Button saveLimit = findViewById(R.id.btn_save_limit);
         Button savePhone = findViewById(R.id.btn_save_phone);
         Button btnSmsPerm = findViewById(R.id.btn_permissions_sms);
+        Button btnViewLogs = findViewById(R.id.btn_view_logs);
         
         EditText etLimit = findViewById(R.id.et_limit);
         EditText etPhone = findViewById(R.id.et_parent_phone);
@@ -56,6 +57,7 @@ public class MainActivity extends Activity {
         });
 
         pilihApp.setOnClickListener(v -> startActivity(new Intent(this, AppListActivity.class)));
+        btnViewLogs.setOnClickListener(v -> startActivity(new Intent(this, LogActivity.class)));
 
         saveLimit.setOnClickListener(v -> {
             String limitStr = etLimit.getText().toString();
