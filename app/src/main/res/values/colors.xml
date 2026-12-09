@@ -1,6 +1,8 @@
 <resources>
     <color name="black">#FF050505</color>
+    <color name="dark_gray">#FF121212</color>
     <color name="cyan">#FF00E5FF</color>
+    <color name="purple">#FFD500F9</color>
     <color name="white">#FFFFFFFF</color>
     <color name="gray">#FFAAAAAA</color>
 </resources>

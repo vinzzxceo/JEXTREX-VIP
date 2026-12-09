@@ -15,13 +15,16 @@
         android:theme="@style/AppTheme"
         android:allowBackup="false">
 
-        <activity android:name=".ConsentActivity" android:exported="true">
+        <!-- Ubah MAIN & LAUNCHER ke SplashActivity -->
+        <activity android:name=".SplashActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
 
+        <activity android:name=".ConsentActivity" android:exported="false"/>
+        <activity android:name=".LoginActivity" android:exported="false"/>
         <activity android:name=".MainActivity" android:exported="false"/>
 
         <service
@@ -43,7 +46,6 @@
             </intent-filter>
         </service>
 
-        <!-- Tambahan Device Admin -->
         <receiver
             android:name=".JextrexDeviceAdminReceiver"
             android:permission="android.permission.BIND_DEVICE_ADMIN"

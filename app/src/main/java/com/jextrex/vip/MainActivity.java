@@ -26,7 +26,8 @@ public class MainActivity extends Activity {
         Button access = findViewById(R.id.btn_accessibility);
         Button usage = findViewById(R.id.btn_usage);
         Button vpn = findViewById(R.id.btn_vpn);
-        Button admin = findViewById(R.id.btn_admin); // Tombol Baru
+        Button admin = findViewById(R.id.btn_admin);
+        Button logout = findViewById(R.id.btn_logout);
         TextView status = findViewById(R.id.tv_status);
 
         updateStatus(status);
@@ -40,7 +41,6 @@ public class MainActivity extends Activity {
         access.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
         usage.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)));
 
-        // Tombol Device Admin
         admin.setOnClickListener(v -> {
             ComponentName adminComponent = new ComponentName(this, JextrexDeviceAdminReceiver.class);
             Intent intent = new Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
@@ -54,29 +54,30 @@ public class MainActivity extends Activity {
             if (i != null) startActivity(i);
             else startService(new Intent(this, DnsVpnService.class));
         });
+
+        logout.setOnClickListener(v -> {
+            getSharedPreferences("jextrex", MODE_PRIVATE).edit().remove("pin").apply();
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+        });
     }
 
     private void updateStatus(TextView tv) {
         boolean blocked = getSharedPreferences("jextrex", MODE_PRIVATE).getBoolean("blocked", false);
-        
-        // Hitung Screen Time Hari Ini
         UsageStatsManager usm = (UsageStatsManager) getSystemService(Context.USAGE_STATS_SERVICE);
         Calendar cal = Calendar.getInstance();
         cal.set(Calendar.HOUR_OF_DAY, 0); cal.set(Calendar.MINUTE, 0);
         long startTime = cal.getTimeInMillis();
         long endTime = System.currentTimeMillis();
         List<UsageStats> stats = usm.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, startTime, endTime);
-        
         long totalTimeInMs = 0;
         if (stats != null) {
             for (UsageStats usageStats : stats) {
-                totalTimeInMs += usageStats.getTotalTimeInForeground();
+                totalTimeInMs += usageStats.getTotalTimeIn foreground();
             }
         }
         long minutes = (totalTimeInMs / 1000) / 60;
-
         tv.setText("Status Blokir: " + (blocked ? "AKTIF ✅" : "NONAKTIF ⛔")
-                + "\n\nScreen Time Hari Ini:\n" + minutes + " Menit"
-                + "\n\nKonfigurasi Izin di bawah:");
+                + "\n\nScreen Time Hari Ini: " + minutes + " Menit");
     }
 }
