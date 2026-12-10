@@ -17,7 +17,6 @@ import android.widget.Toast;
 
 import java.util.Calendar;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 
 public class MainActivity extends Activity {
@@ -59,10 +58,7 @@ public class MainActivity extends Activity {
 
         pilihApp.setOnClickListener(v -> startActivity(new Intent(this, AppListActivity.class)));
         btnViewLogs.setOnClickListener(v -> startActivity(new Intent(this, LogActivity.class)));
-        btnLiveScreen.setOnClickListener(v -> {
-            android.media.projection.MediaProjectionManager mpm = (android.media.projection.MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
-            startActivityForResult(mpm.createScreenCaptureIntent(), 100);
-        });
+        btnLiveScreen.setOnClickListener(v -> startActivity(new Intent(this, PairingActivity.class)));
 
         saveLimit.setOnClickListener(v -> {
             String limitStr = etLimit.getText().toString();
@@ -81,7 +77,6 @@ public class MainActivity extends Activity {
         usage.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)));
         
         btnSmsPerm.setOnClickListener(v -> {
-            // Buka pengaturan izin aplikasi
             Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
             intent.setData(android.net.Uri.parse("package:" + getPackageName()));
             startActivity(intent);
@@ -120,7 +115,6 @@ public class MainActivity extends Activity {
         long totalTimeInMs = 0;
         
         if (stats != null) {
-            // Urutkan aplikasi dari yang paling lama dipakai
             Collections.sort(stats, (o1, o2) -> Long.compare(o2.getTotalTimeInForeground(), o1.getTotalTimeInForeground()));
             
             StringBuilder topApps = new StringBuilder("\n\nTop 3 Aplikasi:\n");
@@ -128,7 +122,6 @@ public class MainActivity extends Activity {
             for (UsageStats s : stats) {
                 long mins = (s.getTotalTimeInForeground() / 1000) / 60;
                 if (mins > 0 && count < 3) {
-                    // Ambil nama package (bisa disederhanakan)
                     String pkgName = s.getPackageName();
                     String appName = pkgName.substring(pkgName.lastIndexOf(".") + 1);
                     topApps.append("- ").append(appName).append(": ").append(mins).append(" mnt\n");
@@ -142,21 +135,6 @@ public class MainActivity extends Activity {
                     + "\nTotal Screen Time: " + totalMinutes + " Menit" + topApps.toString());
         } else {
             tv.setText("Status Blokir: " + (blocked ? "AKTIF ✅" : "NONAKTIF ⛔") + "\n\n(Butuh Izin Usage Stats)");
-        }
-    }
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == 100 && resultCode == RESULT_OK) {
-            Intent serviceIntent = new Intent(this, ScreenStreamService.class);
-            serviceIntent.putExtra("resultCode", resultCode);
-            serviceIntent.putExtra("data", data);
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                startForegroundService(serviceIntent);
-            } else {
-                startService(serviceIntent);
-            }
-            Toast.makeText(this, "LIVE STREAM AKTIF! Buka browser di HP lain: http://IP_HP_ANAK:8080", Toast.LENGTH_LONG).show();
         }
     }
 }
